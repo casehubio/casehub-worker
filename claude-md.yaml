@@ -1,0 +1,7 @@
+name: casehub-worker
+work_tracking: false
+repo_key: worker
+build:
+  commands: []
+  notes: []
+project_type: java

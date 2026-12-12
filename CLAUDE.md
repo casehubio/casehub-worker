@@ -50,13 +50,42 @@ CI syncs local guides into parent's copies automatically.
 ## Project Type
 
 **Type:** java
+**Stack:** Java 21 (on Java 26 JVM), Quarkus 3.39.3
+
+---
+
+## Work Tracking
+
+**Issue tracking:** enabled
+**Repository:** casehubio/casehub-worker
+
+All commits reference an issue — `Refs #N` or `Closes #N`. Before implementation,
+check for an active issue. If none, run issue-workflow Phase 1 first.
+
+---
+
+## Documentation Index
+
+| Topic | Document | Section |
+|-------|----------|---------|
+| Worker, WorkerFunction, Capability types | `docs/guides/consumer-guide.md` | §Key Types |
+| Building workers (typed/untyped/persistent) | `docs/guides/consumer-guide.md` | §Building Workers |
+| Returning results (WorkerResult/WorkerOutcome) | `docs/guides/consumer-guide.md` | §Returning Results |
+| Testing support (MockWorkerExecutor, TestWorkerBuilder) | `docs/guides/consumer-guide.md` | §Testing Support |
+| WorkerExecutor internals | `docs/guides/contributor-guide.md` | §Runtime Internals |
+| Module structure (api/runtime/testing) | `docs/guides/contributor-guide.md` | §Module Structure |
+| API type inventory | `docs/guides/contributor-guide.md` | §API Type Inventory |
 
 ---
 
 ## Build & Test
 
 ```bash
+mvn --batch-mode install                # full build
+mvn --batch-mode deploy -DskipTests     # publish (CI only)
 ```
+
+**Use `mvn` not `./mvnw`** — wrapper not configured.
 
 **Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`. Bump together across all repos.
 

@@ -1,7 +1,34 @@
 name: casehub-worker
-work_tracking: false
 repo_key: worker
-build:
-  commands: []
-  notes: []
+github: casehubio/casehub-worker
+work_tracking: true
+stack: Java 21 (on Java 26 JVM), Quarkus 3.39.3
 project_type: java
+documentation_index:
+- topic: Worker, WorkerFunction, Capability types
+  document: docs/guides/consumer-guide.md
+  section: §Key Types
+- topic: Building workers (typed/untyped/persistent)
+  document: docs/guides/consumer-guide.md
+  section: §Building Workers
+- topic: Returning results (WorkerResult/WorkerOutcome)
+  document: docs/guides/consumer-guide.md
+  section: §Returning Results
+- topic: Testing support (MockWorkerExecutor, TestWorkerBuilder)
+  document: docs/guides/consumer-guide.md
+  section: §Testing Support
+- topic: WorkerExecutor internals
+  document: docs/guides/contributor-guide.md
+  section: §Runtime Internals
+- topic: Module structure (api/runtime/testing)
+  document: docs/guides/contributor-guide.md
+  section: §Module Structure
+- topic: API type inventory
+  document: docs/guides/contributor-guide.md
+  section: §API Type Inventory
+build:
+  commands:
+  - "mvn --batch-mode install                # full build"
+  - "mvn --batch-mode deploy -DskipTests     # publish (CI only)"
+  notes:
+  - "**Use `mvn` not `./mvnw`** — wrapper not configured."
